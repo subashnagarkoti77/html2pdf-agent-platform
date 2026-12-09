@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Q4 2026 Platform Performance Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 18mm;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 48px 36px;
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+
+    .cover .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 30px;
+      margin: 14px 0 8px;
+      line-height: 1.2;
+    }
+
+    .cover p {
+      color: #cbd5e1;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .kpi-grid {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #2563eb;
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.6px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 10.5px;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 16px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 6px;
+      margin: 22px 0 12px;
+    }
+
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+      break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    table.metrics {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    table.metrics th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 2px solid #cbd5e1;
+      font-size: 11px;
+    }
+
+    table.metrics td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <span class="tag">Quarterly Engineering Review</span>
+    <h1>Q4 2026 Document Automation &amp; Sandbox Telemetry</h1>
+    <p>Prepared by Platform Engineering &bull; December 2026 &bull; Confidential Internal Distribution</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Documents Rendered</div>
+      <div class="kpi-value">142,890</div>
+      <div class="kpi-sub">+28.4% vs Q3</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Median Render Time</div>
+      <div class="kpi-value">1.42s</div>
+      <div class="kpi-sub">-19% latency</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Sandbox Isolation</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">0 host escapes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Success Rate</div>
+      <div class="kpi-value">99.94%</div>
+      <div class="kpi-sub">SLA target: 99.9%</div>
+    </div>
+  </div>
+
+  <h2>1. Executive Summary</h2>
+  <p>
+    During Q4 2026, the autonomous HTML-to-PDF platform transitioned from prototype validation to full gVisor-isolated
+    execution. By decoupling the reasoning orchestrator from ephemeral Chromium rendering containers, the platform
+    achieved predictable p95 latency while eliminating direct host-kernel exposure to untrusted customer HTML.
+  </p>
+
+  <div class="chart-box">
+    <strong style="display:block; margin-bottom:10px; font-size:12px;">Monthly PDF Conversion Volume (Thousands)</strong>
+    <svg width="100%" height="150" viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="120" x2="540" y2="120" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="70"  y="72" width="55" height="48" rx="4" fill="#93c5fd"/><text x="97"  y="136" text-anchor="middle" font-size="11" fill="#475569">Jul</text><text x="97"  y="66" text-anchor="middle" font-size="10" fill="#0f172a">31k</text>
+      <rect x="145" y="64" width="55" height="56" rx="4" fill="#60a5fa"/><text x="172" y="136" text-anchor="middle" font-size="11" fill="#475569">Aug</text><text x="172" y="58" text-anchor="middle" font-size="10" fill="#0f172a">36k</text>
+      <rect x="220" y="54" width="55" height="66" rx="4" fill="#3b82f6"/><text x="247" y="136" text-anchor="middle" font-size="11" fill="#475569">Sep</text><text x="247" y="48" text-anchor="middle" font-size="10" fill="#0f172a">44k</text>
+      <rect x="295" y="45" width="55" height="75" rx="4" fill="#2563eb"/><text x="322" y="136" text-anchor="middle" font-size="11" fill="#475569">Oct</text><text x="322" y="39" text-anchor="middle" font-size="10" fill="#0f172a">45k</text>
+      <rect x="370" y="34" width="55" height="86" rx="4" fill="#1d4ed8"/><text x="397" y="136" text-anchor="middle" font-size="11" fill="#475569">Nov</text><text x="397" y="28" text-anchor="middle" font-size="10" fill="#0f172a">47k</text>
+      <rect x="445" y="20" width="55" height="100" rx="4" fill="#1e3a8a"/><text x="472" y="136" text-anchor="middle" font-size="11" fill="#475569">Dec</text><text x="472" y="14" text-anchor="middle" font-size="10" fill="#0f172a">51k</text>
+    </svg>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>2. Security &amp; Isolation Benchmarks</h2>
+  <p>
+    Every conversion job executes inside a single-use container governed by the <code>runsc</code> runtime.
+    Network namespaces are stripped (<code>--network=none</code>), root filesystems are mounted read-only,
+    and all Linux capabilities are dropped prior to launching headless Chromium.
+  </p>
+
+  <table class="metrics">
+    <thead>
+      <tr>
+        <th>Control Layer</th>
+        <th>Enforcement Mechanism</th>
+        <th>Status</th>
+        <th>Overhead</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Kernel Isolation</td><td>gVisor (runsc) user-space sentry</td><td>Active</td><td>+180 ms</td></tr>
+      <tr><td>SSRF Prevention</td><td>--network=none + Playwright route abort</td><td>Active</td><td>&lt; 2 ms</td></tr>
+      <tr><td>Filesystem Lock</td><td>--read-only + 256MB tmpfs /tmp</td><td>Active</td><td>0 ms</td></tr>
+      <tr><td>Prompt Injection</td><td>&lt;untrusted_tool_output&gt; XML boundary</td><td>Active</td><td>0 ms</td></tr>
+      <tr><td>Resource Caps</td><td>1.0 vCPU, 1 GB RAM, 128 PIDs, 35s timeout</td><td>Active</td><td>0 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Next Quarter Priority (Q1 2027):</strong> Introduce parallel tool execution via <code>asyncio.gather</code>
+    for batch invoice jobs, add S3/MinIO artifact storage, and expose Server-Sent Events (SSE) progress streaming
+    for long-running multi-document conversions.
+  </div>
+
+</body>
+</html>

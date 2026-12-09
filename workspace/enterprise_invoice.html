@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Invoice #INV-2026-8842</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 15mm 20mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    .invoice-meta {
+      text-align: right;
+    }
+
+    .invoice-meta h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-table {
+      margin-top: 8px;
+      margin-left: auto;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .meta-table td {
+      padding: 2px 0 2px 14px;
+    }
+
+    .meta-table td:first-child {
+      color: #64748b;
+      text-align: right;
+    }
+
+    .addresses {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .address-box {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .address-box h3 {
+      margin: 0 0 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748b;
+    }
+
+    .address-box p {
+      margin: 2px 0;
+    }
+
+    table.items {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    table.items thead {
+      display: table-header-group;
+    }
+
+    table.items tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table.items th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    table.items th.num,
+    table.items td.num {
+      text-align: right;
+    }
+
+    table.items td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    table.items tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .item-title {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .item-desc {
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .summary-section {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-top: 12px;
+    }
+
+    .payment-notes {
+      flex: 1.2;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 11px;
+    }
+
+    .payment-notes h4 {
+      margin: 0 0 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .totals {
+      flex: 0.8;
+    }
+
+    .totals table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .totals td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .totals td:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .totals tr.grand-total td {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      padding: 10px 8px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 10px;
+      color: #64748b;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="8" fill="#0f172a"/>
+        <path d="M11 28L20 11L29 28H24.5L20 19.2L15.5 28H11Z" fill="#38bdf8"/>
+      </svg>
+      <div>
+        <h1>Apex Cloud Systems Inc.</h1>
+        <p>450 Mission Street, Suite 1200, San Francisco, CA 94105</p>
+        <p>billing@apexcloud.example | Tax ID: US-94-3829104</p>
+      </div>
+    </div>
+    <div class="invoice-meta">
+      <h2>INVOICE</h2>
+      <span class="badge">Net 30 &bull; Approved</span>
+      <table class="meta-table">
+        <tr><td>Invoice #:</td><td><strong>INV-2026-8842</strong></td></tr>
+        <tr><td>Issue Date:</td><td>December 9, 2026</td></tr>
+        <tr><td>Due Date:</td><td>January 8, 2027</td></tr>
+        <tr><td>PO Number:</td><td>PO-ACME-99104</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="addresses">
+    <div class="address-box">
+      <h3>Bill To</h3>
+      <p><strong>Acme Global Enterprises</strong></p>
+      <p>Attn: Accounts Payable Department</p>
+      <p>1000 Innovation Parkway, Building B</p>
+      <p>Austin, TX 78701, United States</p>
+      <p>ap@acmeglobal.example</p>
+    </div>
+    <div class="address-box">
+      <h3>Engagement Details</h3>
+      <p><strong>Project:</strong> Autonomous Document Pipeline (Q4)</p>
+      <p><strong>Contract Ref:</strong> MSA-2025-0419</p>
+      <p><strong>Account Manager:</strong> Elena Rostova</p>
+      <p><strong>Currency:</strong> USD ($)</p>
+    </div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th style="width: 6%;">#</th>
+        <th style="width: 48%;">Description</th>
+        <th class="num" style="width: 12%;">Qty</th>
+        <th class="num" style="width: 16%;">Unit Price</th>
+        <th class="num" style="width: 18%;">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01</td><td><div class="item-title">Core Agent Orchestration Architecture</div><div class="item-desc">Async execution loop, state machine design, and retry guardrails.</div></td><td class="num">40 hrs</td><td class="num">$165.00</td><td class="num">$6,600.00</td></tr>
+      <tr><td>02</td><td><div class="item-title">LLM Provider Abstraction Layer</div><div class="item-desc">OpenAI-compatible client with NVIDIA NIM and vLLM routing support.</div></td><td class="num">18 hrs</td><td class="num">$165.00</td><td class="num">$2,970.00</td></tr>
+      <tr><td>03</td><td><div class="item-title">Tool Registry &amp; Schema Validation</div><div class="item-desc">Pydantic v2 argument validation and workspace path-traversal confinement.</div></td><td class="num">22 hrs</td><td class="num">$155.00</td><td class="num">$3,410.00</td></tr>
+      <tr><td>04</td><td><div class="item-title">PostgreSQL Async Persistence Layer</div><div class="item-desc">SQLAlchemy 2.0 async models for conversations, tasks, and tool audit logs.</div></td><td class="num">16 hrs</td><td class="num">$155.00</td><td class="num">$2,480.00</td></tr>
+      <tr><td>05</td><td><div class="item-title">Crash Recovery &amp; State Reconciliation</div><div class="item-desc">Startup detection and clean failure marking for interrupted tasks.</div></td><td class="num">10 hrs</td><td class="num">$160.00</td><td class="num">$1,600.00</td></tr>
+      <tr><td>06</td><td><div class="item-title">FastAPI REST Interface &amp; Auth</div><div class="item-desc">Bearer token security, OpenAPI docs, and structured error handling.</div></td><td class="num">14 hrs</td><td class="num">$150.00</td><td class="num">$2,100.00</td></tr>
+      <tr><td>07</td><td><div class="item-title">Interactive Developer CLI</div><div class="item-desc">Rich terminal UI with live status indicators and Markdown rendering.</div></td><td class="num">8 hrs</td><td class="num">$140.00</td><td class="num">$1,120.00</td></tr>
+      <tr><td>08</td><td><div class="item-title">gVisor (runsc) Host Runtime Hardening</div><div class="item-desc">User-space kernel isolation, seccomp profiles, and Docker runtime setup.</div></td><td class="num">20 hrs</td><td class="num">$180.00</td><td class="num">$3,600.00</td></tr>
+      <tr><td>09</td><td><div class="item-title">Playwright Chromium Sandbox Worker</div><div class="item-desc">Minimal Bookworm container, non-root UID 10001, read-only rootfs.</div></td><td class="num">24 hrs</td><td class="num">$170.00</td><td class="num">$4,080.00</td></tr>
+      <tr><td>10</td><td><div class="item-title">SSRF &amp; Network Egress Blocking</div><div class="item-desc">Container --network=none enforcement plus Playwright route interception.</div></td><td class="num">12 hrs</td><td class="num">$180.00</td><td class="num">$2,160.00</td></tr>
+      <tr><td>11</td><td><div class="item-title">HTML Static Pre-Validation Tool</div><div class="item-desc">External asset detection, script flagging, and size-limit enforcement.</div></td><td class="num">10 hrs</td><td class="num">$150.00</td><td class="num">$1,500.00</td></tr>
+      <tr><td>12</td><td><div class="item-title">PDF Artifact Integrity Verification</div><div class="item-desc">Magic-byte %PDF- header validation and artifact metadata indexing.</div></td><td class="num">8 hrs</td><td class="num">$150.00</td><td class="num">$1,200.00</td></tr>
+      <tr><td>13</td><td><div class="item-title">Untrusted Tool Output Sandboxing</div><div class="item-desc">XML boundary tagging to mitigate indirect prompt injection attacks.</div></td><td class="num">12 hrs</td><td class="num">$175.00</td><td class="num">$2,100.00</td></tr>
+      <tr><td>14</td><td><div class="item-title">Automated Pytest Unit &amp; Integration Suite</div><div class="item-desc">Deterministic scripted LLM mocks, loop guardrails, and API tests.</div></td><td class="num">18 hrs</td><td class="num">$145.00</td><td class="num">$2,610.00</td></tr>
+      <tr><td>15</td><td><div class="item-title">Structured JSON Observability &amp; Redaction</div><div class="item-desc">Secret-redacting log formatter for API keys and Bearer tokens.</div></td><td class="num">8 hrs</td><td class="num">$145.00</td><td class="num">$1,160.00</td></tr>
+      <tr><td>16</td><td><div class="item-title">Container Resource Limit Tuning</div><div class="item-desc">CPU, memory, PID, and tmpfs benchmarking under concurrent PDF loads.</div></td><td class="num">12 hrs</td><td class="num">$165.00</td><td class="num">$1,980.00</td></tr>
+      <tr><td>17</td><td><div class="item-title">Docker Compose Production Stack</div><div class="item-desc">PostgreSQL 16 healthchecks, named volumes, and service orchestration.</div></td><td class="num">6 hrs</td><td class="num">$150.00</td><td class="num">$900.00</td></tr>
+      <tr><td>18</td><td><div class="item-title">Architecture Documentation &amp; Runbooks</div><div class="item-desc">System diagrams, sequence flows, and incident troubleshooting guides.</div></td><td class="num">10 hrs</td><td class="num">$135.00</td><td class="num">$1,350.00</td></tr>
+      <tr><td>19</td><td><div class="item-title">Dedicated Staging Infrastructure (Q4)</div><div class="item-desc">Managed compute cluster for sandboxed rendering load tests.</div></td><td class="num">3 mos</td><td class="num">$650.00</td><td class="num">$1,950.00</td></tr>
+      <tr><td>20</td><td><div class="item-title">Security Audit &amp; Penetration Review</div><div class="item-desc">Third-party review of container escape resistance and path confinement.</div></td><td class="num">1 flat</td><td class="num">$3,500.00</td><td class="num">$3,500.00</td></tr>
+    </tbody>
+  </table>
+
+  <div class="summary-section">
+    <div class="payment-notes">
+      <h4>Payment Instructions</h4>
+      <p><strong>Bank Name:</strong> Silicon Valley Commercial Bank</p>
+      <p><strong>Routing (ABA):</strong> 121000358 &bull; <strong>Account:</strong> 4409-8821-0092</p>
+      <p><strong>SWIFT:</strong> SVCBUS6SXXX</p>
+      <p style="margin-top: 8px; color: #475569;">
+        Please reference <strong>INV-2026-8842</strong> on all wire transfers or ACH remittances.
+        Late balances accrue interest at 1.5% per month after the due date.
+      </p>
+    </div>
+
+    <div class="totals">
+      <table>
+        <tr><td>Subtotal</td><td>$48,370.00</td></tr>
+        <tr><td>Enterprise Volume Discount (5%)</td><td>-$2,418.50</td></tr>
+        <tr><td>Taxable Amount</td><td>$45,951.50</td></tr>
+        <tr><td>Sales Tax (8.25%)</td><td>$3,791.00</td></tr>
+        <tr class="grand-total"><td>Total Due (USD)</td><td>$49,742.50</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    Apex Cloud Systems Inc. &bull; Generated via Isolated gVisor HTML-to-PDF Platform &bull; Thank you for your business.
+  </div>
+
+</body>
+</html>
